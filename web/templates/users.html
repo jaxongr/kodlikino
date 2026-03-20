@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodli Kino - Foydalanuvchilar</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e4e4e7; min-height: 100vh; }
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: 250px; height: 100vh;
+            background: #16181d; border-right: 1px solid rgba(255,255,255,0.06); padding: 20px 0;
+        }
+        .sidebar .logo { padding: 10px 25px 30px; font-size: 22px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 20px; }
+        .sidebar a { display: flex; align-items: center; gap: 12px; padding: 12px 25px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; transition: all 0.2s; }
+        .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(108,99,255,0.15); border-right: 3px solid #6c63ff; }
+        .main { margin-left: 250px; padding: 30px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { font-size: 26px; color: #fff; }
+        .card { background: #16181d; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 14px; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .badge-green { background: rgba(52,199,89,0.15); color: #34c759; }
+        .badge-red { background: rgba(255,59,48,0.15); color: #ff3b30; }
+        @media (max-width: 768px) { .sidebar { display: none; } .main { margin-left: 0; } }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">🎬 Kodli Kino</div>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/movies">🎬 Kinolar</a>
+        <a href="/users" class="active">👥 Foydalanuvchilar</a>
+        <a href="/logout">🚪 Chiqish</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>👥 Foydalanuvchilar ({{ users|length }} ta)</h1>
+        </div>
+
+        <div class="card">
+            <table>
+                <tr>
+                    <th>#</th>
+                    <th>Ism</th>
+                    <th>Username</th>
+                    <th>ID</th>
+                    <th>Holat</th>
+                    <th>Ro'yxatdan o'tgan</th>
+                </tr>
+                {% for user in users %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ ('@' + user.username) if user.username else '-' }}</td>
+                    <td><code>{{ user.user_id }}</code></td>
+                    <td>
+                        {% if user.is_banned %}
+                        <span class="badge badge-red">Banlangan</span>
+                        {% else %}
+                        <span class="badge badge-green">Aktiv</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.joined_at[:10] if user.joined_at else '-' }}</td>
+                </tr>
+                {% endfor %}
+                {% if not users %}
+                <tr><td colspan="6" style="text-align:center; opacity:0.5; padding:40px;">Foydalanuvchilar yo'q</td></tr>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>
